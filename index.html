@@ -51,6 +51,18 @@ figcaption{font-size:15px;color:var(--muted);padding-top:8px}
 table{border-collapse:collapse;background:var(--card);width:100%;max-width:520px;font-size:16px}
 td,th{border:1px solid var(--line);padding:8px 12px;text-align:left}
 footer{border-top:2px solid var(--ink);padding:40px 0 64px;color:var(--muted);font-size:16px}
+#keycap .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#keycap .cad-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#keycap .cad-grid img{height:clamp(180px,24vw,250px)}
+#keycap figure>a{display:block}
+#keycap figure>a:hover{outline:2px solid var(--crimson);outline-offset:2px}
+#keycap .contacts{align-items:start;gap:28px;margin:16px 0 0}
+#keycap .contacts p{margin:0}
+#keycap .contacts ul{margin:12px 0;padding-left:22px}
+@media (max-width:680px){
+  #keycap .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  #keycap .cad-grid img{height:220px}
+}
 </style>
 </head>
 <body>
@@ -136,26 +148,59 @@ footer{border-top:2px solid var(--ink);padding:40px 0 64px;color:var(--muted);fo
 <section class="project" id="keycap"><div class="wrap">
   <h2>Keycap and Switch Fit</h2>
   <div class="tb">
-    <div><small>Course</small><strong>MECH 171 GD&amp;T Exhibition</strong></div>
+    <div><small>Course</small><strong>MECH 171 GD&amp;T Final Project</strong></div>
     <div><small>Software</small><strong>SolidWorks</strong></div>
-    <div><small>Timeline</small><strong>Nov. 2026 – Present</strong></div>
-    <div><small>Status</small><strong class="wip">Preliminary CAD complete; analysis in progress</strong></div>
+    <div><small>Timeline</small><strong>Nov. 2026 – Dec. 2026</strong></div>
+    <div><small>Status</small><strong>Complete</strong></div>
   </div>
-  <p>Modeled a simplified ESC keyboard keycap and mating switch interface in SolidWorks to examine how the cross-shaped connection influences component fit, alignment, and potential manufacturing variation. The current work establishes preliminary component geometry and an assembly representation; final dimensions and tolerances are not yet specified.</p>
-
-  <h3>Completed CAD development</h3>
-  <ul>
-    <li><strong>Component modeling:</strong> Developed keycap geometry, the cross-shaped mating socket, and a simplified switch/stem representation.</li>
-    <li><strong>Assembly development:</strong> Positioned the modeled components to illustrate their intended engagement and alignment.</li>
-    <li><strong>Geometry inspection:</strong> Used exploded and transparent views to examine the internal connection and its mating features.</li>
-  </ul>
-  <h3>Preliminary CAD views</h3>
+  <p>Can the keycap seat fully on the switch housing while still gripping the stem? I modeled the assembly in SolidWorks and developed the GD&amp;T callouts for the switch. Our team’s worst-case stack-up predicted <strong>0.375&nbsp;mm of clearance</strong> above the stem when the keycap is seated.</p>
   <div class="grid cad-grid">
-    <figure class="wide"><a href="images/keycap-exploded-assembly.png"><img src="images/keycap-exploded-assembly.png" alt="Exploded SolidWorks assembly of keyboard keycap above its cross-shaped switch stem" loading="lazy"></a><figcaption><strong>Figure 1.</strong> Exploded keycap–switch assembly displaying the mating interface.</figcaption></figure>
-    <figure><a href="images/keycap-transparent-assembly.png"><img src="images/keycap-transparent-assembly.png" alt="Transparent isometric assembly showing the internal keycap socket fitted over the switch stem" loading="lazy"></a><figcaption><strong>Figure 2.</strong> Transparent assembly view illustrating internal alignment.</figcaption></figure>
-    <figure><a href="images/keycap-socket-detail.png"><img src="images/keycap-socket-detail.png" alt="Bottom view of keycap showing central cross-shaped socket and surrounding support geometry" loading="lazy"></a><figcaption><strong>Figure 3.</strong> Internal keycap geometry and cross-shaped socket.</figcaption></figure>
+    <figure><a href="images/keycap-exploded-assembly.png"><img src="images/keycap-exploded-assembly.png" alt="Exploded view of the keycap above the switch stem" width="627" height="876" loading="lazy"></a><figcaption><strong>Figure 1.</strong> Exploded assembly.</figcaption></figure>
+    <figure><a href="images/keycap-transparent-assembly.png"><img src="images/keycap-transparent-assembly.png" alt="Transparent keycap showing the stem inside the socket" width="949" height="876" loading="lazy"></a><figcaption><strong>Figure 2.</strong> Stem engagement.</figcaption></figure>
+    <figure><a href="images/keycap-socket-detail.png"><img src="images/keycap-socket-detail.png" alt="Underside of the keycap with a cross-shaped socket in the center" width="934" height="931" loading="lazy"></a><figcaption><strong>Figure 3.</strong> Keycap socket.</figcaption></figure>
   </div>
-  <div class="next"><strong>Next steps:</strong> Create dimensioned engineering drawings, select datum reference frames, apply GD&amp;T controls in accordance with ASME Y14.5, and conduct tolerance stack-up and exact-constraint assessments. No functional fit or production tolerances have been validated yet.</div>
+
+  <h3>Engineering drawings and fit</h3>
+  <p>On the switch drawing, I used the top seating face as datum A and the two perpendicular arms of the stem as datum features B and C. Both socket slots are 1.17&nbsp;mm wide at nominal size. The 1.23&nbsp;mm arm creates <strong>0.06&nbsp;mm of interference</strong> to retain the cap, while the 1.10&nbsp;mm arm leaves <strong>0.07&nbsp;mm of clearance</strong> for assembly.</p>
+  <div class="grid">
+    <figure>
+      <a href="images/keycap-drawing.png"><img src="images/keycap-drawing.png" alt="Keycap drawing with socket depth in section A–A and slot widths in detail B" width="1191" height="919" loading="lazy"></a>
+      <figcaption><strong>Figure 4.</strong> Keycap · <a href="images/keycap-drawing.png">Mech171-001 (PNG)</a></figcaption>
+    </figure>
+    <figure>
+      <a href="drawings/MECH171-Key-Switch.pdf"><img src="images/key-switch-drawing.png" alt="Open the switch drawing PDF with flange, stem and cross-arm tolerances" width="1122" height="869" loading="lazy"></a>
+      <figcaption><strong>Figure 5.</strong> Key switch · <a href="drawings/MECH171-Key-Switch.pdf">Mech171-002 (PDF)</a></figcaption>
+    </figure>
+  </div>
+
+  <h3>Vertical tolerance stack-up</h3>
+  <p>Subtracting the stem height (3.55 ± 0.05&nbsp;mm) from the socket depth (4.10 ± 0.10&nbsp;mm) gives a nominal gap of <strong>0.550&nbsp;mm</strong>. We modeled the seating face’s 0.05&nbsp;mm flatness zone as a ±0.025&nbsp;mm contribution to the gap.</p>
+  <div class="grid">
+    <figure>
+      <a href="images/keycap-stack-inputs.png"><img src="images/keycap-stack-inputs.png" alt="Stack-up inputs for socket depth, stem height and seating-face flatness" width="568" height="320" loading="lazy"></a>
+      <figcaption><strong>Figure 6.</strong> Adding the three tolerance contributions gives a worst-case variation of ±0.175&nbsp;mm.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/keycap-stack-results.png"><img src="images/keycap-stack-results.png" alt="Clearance results with worst-case tolerance of ±0.175 mm and root-sum-square tolerance of ±0.115 mm" width="568" height="320" loading="lazy"></a>
+      <figcaption><strong>Figure 7.</strong> The worst-case gap spans 0.375–0.725&nbsp;mm. Assuming independent variation, the root-sum-square (RSS) estimate is 0.435–0.665&nbsp;mm.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Constraint analysis</h3>
+  <div class="grid contacts">
+    <figure>
+      <a href="images/keycap-stem-contact.jpg"><img src="images/keycap-stem-contact.jpg" alt="Close-up of a switch stem next to the matching socket on the underside of a keycap" width="568" height="320" loading="lazy"></a>
+      <figcaption><strong>Figure 8.</strong> Cross-shaped stem and socket on a reference keyboard switch.</figcaption>
+    </figure>
+    <div>
+      <p>We traced all six degrees of freedom of the keycap relative to the switch.</p>
+      <ul>
+        <li>The <strong>seating face</strong> stops downward travel and limits tilt about two axes while the cap stays seated.</li>
+        <li>The <strong>stem and socket walls</strong> limit sliding in two directions and twisting about the stem.</li>
+      </ul>
+      <p>Several walls can resist the same motion. These redundant contacts can reduce wobble, but they also risk binding if dimensional variation makes the fit too tight.</p>
+    </div>
+  </div>
 </div></section>
 
 <!-- ============ PROJECT 4 ============ -->
